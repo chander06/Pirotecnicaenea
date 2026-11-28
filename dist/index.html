@@ -144,6 +144,36 @@ img{max-width:100%}
     </div>
   </section>
 
+  <section id="offerte" aria-label="Offerte batterie" style="background:#FFFFFF;padding:clamp(110px,14vw,180px) 24px">
+    <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,72px)">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:640px">
+        <span data-reveal="" style="font-size:17px;font-weight:600;color:#C8090F">Offerte</span>
+        <h2 data-reveal="" data-delay="80" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(52px,7vw,88px);line-height:.95;color:#1D1D1F">Più lanci. Meno spesa.</h2>
+        <p data-reveal="" data-delay="160" style="margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:#3A3A3C;text-wrap:pretty">Kit di batterie già pronti, da ritirare in negozio. Più batterie scegli, più risparmi.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:20px;align-items:stretch">
+        <sc-for list="{{ offers }}" as="o" hint-placeholder-count="4">
+          <article data-reveal="" data-delay="{{ o.delay }}" style="background:{{ o.bg }};border-radius:28px;padding:30px 26px 26px;display:flex;flex-direction:column;gap:16px;color:#1D1D1F">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:26px">
+              <span style="font-size:14px;font-weight:600;color:#1F2FA8">{{ o.title }}</span>
+              <sc-if value="{{ o.best }}"><span style="background:#C8090F;color:#FFFFFF;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap">Il più completo</span></sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(64px,7vw,80px);line-height:.9;color:#C8090F">€{{ o.price }}</span>
+              <span style="font-size:15px;color:#6E6E73">anziché <s>€{{ o.was }}</s> · <strong style="color:#1D1D1F;font-weight:600">risparmi €{{ o.save }}</strong></span>
+            </div>
+            <ul style="list-style:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px;font-size:15px">
+              <sc-for list="{{ o.items }}" as="it"><li style="display:flex;justify-content:space-between;gap:12px"><span>Batteria {{ it.l }} lanci</span><span style="color:#6E6E73">€{{ it.p }}</span></li></sc-for>
+            </ul>
+            <span style="margin-top:auto;font-size:14px;font-weight:500;color:#3A3A3C">{{ o.meta }}</span>
+            <a href="{{ o.wa }}" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;background:#C8090F;color:#FFFFFF;padding:11px 18px;border-radius:999px;font-size:15px;font-weight:500" style-hover="background:#A60008;color:#FFFFFF">Prenota su WhatsApp</a>
+          </article>
+        </sc-for>
+      </div>
+      <p data-reveal="" style="margin:0;font-size:13px;line-height:1.5;color:#6E6E73">Prezzi in negozio, fino a esaurimento scorte. Le offerte sono soggette a cambiamento.</p>
+    </div>
+  </section>
+
   <section id="scritte" ref="{{ signRef }}" aria-label="Scritte luminose" style="background:#0A0A0C;color:#F5F5F7;padding:clamp(110px,14vw,180px) 24px;overflow:hidden">
     <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
       <span data-reveal="" style="font-size:17px;font-weight:600;color:#FFD62E">Su prenotazione</span>
@@ -370,6 +400,8 @@ img{max-width:100%}
 <img src="assets/logo-320.jpg" alt="Pirotecnica Enea" width="96" height="96" style="border-radius:24px">
 <h1 style="font-family:Georgia,serif;color:#C8090F;font-weight:400;font-size:44px;margin:16px 0">Pirotecnica Enea S.r.l.</h1>
 <p>Vendita di fuochi d'artificio certificati di ogni tipo e scritte luminose personalizzate su prenotazione. I prezzi più competitivi del Lazio.</p>
+<h2>Offerte batterie</h2>
+<p>Kit da 2 batterie a 30 € (anziché 40 €) · Kit da 3 batterie a 50 € (anziché 75 €) · Kit da 4 batterie a 70 € (anziché 115 €) · Kit da 5 batterie a 90 € (anziché 165 €). Offerte soggette a cambiamento.</p>
 <h2>Le nostre sedi</h2>
 <p>Via Enrico Fermi, 3b — Campoleone, 00040 Lanuvio (RM)<br>Via Marco Aurelio, 26 — 04011 Aprilia (LT)</p>
 <h2>Orari e contatti</h2>
@@ -380,6 +412,12 @@ img{max-width:100%}
 const WA = 'https://wa.me/393206708992';
 const ABOUT = "Siamo Pirotecnica Enea S.r.l., specializzati nella vendita di fuochi d'artificio di ogni tipo. Ci trovi a Campoleone e ad Aprilia. Offriamo un vasto assortimento e garantiamo i prezzi più competitivi del Lazio.";
 // Per aggiungere una foto: carica il file in assets/prodotti/ e imposta photo:'assets/prodotti/nome.jpg'
+const OFFERS = [
+  { title:'Kit 2 batterie', price:30, was:40, items:[[16,15],[25,25]], meta:'41 lanci · circa 80 secondi' },
+  { title:'Kit 3 batterie', price:50, was:75, items:[[16,15],[25,25],[36,35]], meta:'77 lanci · circa 130 secondi' },
+  { title:'Kit 4 batterie', price:70, was:115, items:[[16,15],[25,25],[36,35],['49/50',40]], meta:'Oltre 125 lanci · circa 130 secondi' },
+  { title:'Kit 5 batterie', price:90, was:165, items:[[16,15],[25,25],[36,35],[50,40],[100,50]], meta:'227 lanci · circa 220 secondi', best:true },
+];
 const PRODUCTS = [
   { id:'batterie', tag:'F2 · F3', name:'Batterie', desc:'Sequenze automatiche con un\'unica accensione, dai compatti ai grandi finali.' },
   { id:'coni', tag:'Eventi', name:'Coni da 6 metri', desc:'Getti di scintille alti fino a 6 metri. Perfetti accanto alle scritte luminose.' },
@@ -543,7 +581,7 @@ class Component extends DCLogic {
     const sign = (s.sign || ' ').toUpperCase();
     const sc = SIGN_COLORS.find(c => c.k===s.signColor) || SIGN_COLORS[0];
     const store = STORES[s.store];
-    const navDef = [['Chi siamo','chi-siamo'],['Prodotti','prodotti'],['Scritte luminose','scritte'],['Sicurezza','sicurezza'],['Orari e sedi','orari']];
+    const navDef = [['Chi siamo','chi-siamo'],['Prodotti','prodotti'],['Offerte','offerte'],['Scritte luminose','scritte'],['Sicurezza','sicurezza'],['Orari e sedi','orari']];
     return {
       canvasRef:this.canvasRef, heroRef:this.heroRef, aboutRef:this.aboutRef, prodRef:this.prodRef, railRef:this.railRef, signRef:this.signRef, orariRef:this.orariRef,
       nav: navDef.map(([label,id],i) => ({ label, href:'#'+id, delay: String(i*50), onClick:(e) => { e.preventDefault(); this.setState({ menuOpen:false }); this.scrollToId(id); } })),
@@ -564,6 +602,7 @@ class Component extends DCLogic {
       aboutWords: words.map((t,i) => ({ t, color: i < s.words ? '#1D1D1F' : '#D2D2D7' })),
       pillars: [ { t:'Ogni tipo', d:'Batterie, fontane, razzi, bengala, coni da 6 metri e molto altro.' }, { t:'Due sedi', d:'Campoleone (Lanuvio) e Aprilia: scegli quella più comoda.' }, { t:'Prezzi top', d:'I prezzi più competitivi del Lazio, senza rinunciare alla qualità.' } ],
       products: PRODUCTS.map((p,i) => ({ ...p, hasPhoto: !!p.photo, noPhoto: !p.photo, tileBg: ['#FFD62E','#C8090F','#1F2FA8'][i%3], tileInk: ['#C8090F','#FFFFFF','#FFD62E'][i%3], wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei informazioni su: '+p.name) })),
+      offers: OFFERS.map((o,i) => ({ ...o, save: o.was - o.price, best: !!o.best, delay: String(i*80), bg: o.best ? '#FFD62E' : '#F5F5F7', items: o.items.map(([l,p]) => ({ l, p })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei prenotare l\'offerta batterie da €'+o.price) })),
       scrollPrev: () => this.railRef.current && this.railRef.current.scrollBy({ left:-360, behavior:'smooth' }),
       scrollNext: () => this.railRef.current && this.railRef.current.scrollBy({ left:360, behavior:'smooth' }),
       letters: sign.split('').map((ch,i) => { const on = i < s.litN; const c = sc.c || MULTI[i%MULTI.length]; return { ch: ch===' ' ? '\u00A0' : ch, color: on ? c : '#26262A', glow: on ? `0 0 6px ${c}, 0 0 22px ${c}, 0 0 60px ${c}` : 'none', tf: on ? 'translateY(0) scale(1)' : 'translateY(10px) scale(.94)' }; }),
