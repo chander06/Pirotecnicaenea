@@ -180,6 +180,19 @@ img{max-width:100%}
           <a href="{{ fontaneWa }}" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;font-size:15px;font-weight:500;color:#C8090F" style-hover="text-decoration:underline">Chiedi maggiori informazioni ›</a>
         </div>
       </div>
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0;border-radius:28px;overflow:hidden;background:#0A0A0C;color:#F5F5F7">
+        <div style="position:relative;min-height:300px;background:#1D1D1F"><img src="assets/prodotti/offerta-scoppio-trac.jpg" alt="Trac F2 e Trac Rendino F2 — Offerta Scoppio Pirotecnica Enea" loading="lazy" decoding="async" width="900" height="617" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+        <div style="padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:18px">
+          <span style="font-size:14px;font-weight:600;color:#FFD62E">Offerta Scoppio</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;color:#FFFFFF">Due trac, <span style="color:#FFD62E">€40.</span></h3>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:18px;padding:14px 18px"><span style="font-size:16px;font-weight:600">1 Trac Caramella</span><span style="font-size:14px;color:rgba(255,255,255,.65)">15 pezzi</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:18px;padding:14px 18px"><span style="font-size:16px;font-weight:600">1 Trac Rendino</span><span style="font-size:14px;color:rgba(255,255,255,.65)">10 pezzi</span></div>
+          </div>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.75)">Singolo €25. Categoria F2: vendita solo ai maggiorenni. L'offerta può essere soggetta a cambiamento.</p>
+          <a href="{{ scoppioWa }}" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;font-size:15px;font-weight:500;color:#FFD62E" style-hover="text-decoration:underline">Chiedi maggiori informazioni ›</a>
+        </div>
+      </div>
       <div style="display:flex;flex-direction:column;gap:28px">
         <div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
           <h3 data-reveal="" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;color:#1D1D1F">Kit mix.</h3>
@@ -512,10 +525,12 @@ const MIX_KITS = [
 const BATTERIES = [
   { name:'Show Box XL', shots:396, specs:['Calibro 20 mm','Circa 180 secondi'], price:400, photo:'assets/prodotti/batteria-show-box-xl.jpg', video:'wPE4gE_0UVU' },
   { name:'Plasma Dragon', specs:[], price:400, photo:'assets/prodotti/batteria-plasma-dragon.jpg' },
+  { name:'GTA Firework', shots:400, specs:[], price:300, photo:'assets/prodotti/batteria-gta.jpg' },
   { name:'Heroes Fireworks', shots:280, specs:[], price:200, photo:'assets/prodotti/batteria-heroes.jpg' },
   { name:'King Arthur', shots:130, specs:['Calibro 25 e 30 mm','Circa 100 secondi'], price:220, photo:'assets/prodotti/batteria-king-arthur.jpg', video:'y9WCh-AoIGQ' },
   { name:'Star Wars', shots:148, specs:['Calibro 20 e 30 mm','Circa 120 secondi'], price:200, photo:'assets/prodotti/batteria-star-wars.jpg', video:'VprvZrI1UZU' },
   { name:'Lion', shots:111, specs:['Calibro 25 e 30 mm','Circa 80 secondi'], price:200, photo:'assets/prodotti/batteria-lion.jpg', video:'alg4Xz3NXLY' },
+  { name:'Interstellar', shots:160, specs:['Calibro 25 e 30 mm','Circa 90 secondi'], price:200, photo:'assets/prodotti/batteria-interstellar.jpg' },
   { name:'Twin Fox', shots:139, specs:[], price:180, photo:'assets/prodotti/batteria-twin-fox.jpg' },
   { name:'Terremoto Slowly', shots:150, specs:['Calibro 20 mm','Due batterie da 75 colpi collegate'], price:120, photo:'assets/prodotti/batteria-terremoto-slowly.jpg', video:'IJk6hj_6Yi4' },
   { name:'Bright Starry Sky', shots:100, specs:[], price:60, photo:'assets/prodotti/batteria-bright-starry-sky.jpg' },
@@ -719,6 +734,7 @@ class Component extends DCLogic {
       offers: OFFERS.map((o,i) => ({ ...o, save: o.was - o.price, best: !!o.best, delay: String(i*80), bg: o.best ? '#FFD62E' : '#F5F5F7', items: o.items.map(([l,p]) => ({ l, p })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sull\'offerta batterie da €'+o.price) })),
       mixKits: MIX_KITS.map((k,i) => ({ ...k, delay: String(i*80), items: k.items.map(t => ({ t })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sul '+k.name+' da €'+k.price) })),
       razzi: RAZZI.map((r,i) => ({ ...r, delay: String((i%4)*60), hasPieces: !!r.pieces, wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sui razzi '+r.name+' da €'+r.price) })),
+      scoppioWa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sull\'Offerta Scoppio da €40'),
       fontane: FONTANE, fontaneWa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sulle fontane in offerta'),
       batteries: BATTERIES.map((b,i) => ({ ...b, delay: String(i*80), canPlay: !!b.video && s.playing!==b.name, isPlaying: !!b.video && s.playing===b.name, notPlaying: s.playing!==b.name, showBadge: !!b.shots && s.playing!==b.name, alt: 'Batteria '+b.name+(b.shots ? ' da '+b.shots+' colpi' : '')+' — Pirotecnica Enea', ratio: s.playing===b.name ? '16/9' : '2.4/1', videoSrc: b.video ? 'https://www.youtube-nocookie.com/embed/'+b.video+'?autoplay=1&rel=0&playsinline=1' : '', play: () => this.setState({ playing:b.name }), hasPhoto: !!b.photo, noPhoto: !b.photo, specs: b.specs.map(t => ({ t })), priceLabel: b.price ? '€'+b.price : 'Prezzo in negozio', priceSize: b.price ? '52px' : '28px', wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei informazioni sulla batteria '+b.name+(b.shots ? ' da '+b.shots+' colpi' : '')) })),
       scrollPrev: () => this.railRef.current && this.railRef.current.scrollBy({ left:-360, behavior:'smooth' }),
