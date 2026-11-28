@@ -341,6 +341,31 @@ img{max-width:100%}
     </div>
   </section>
 
+  <section id="reel" aria-label="Reel Instagram" style="background:#0A0A0C;color:#F5F5F7;padding:clamp(110px,14vw,180px) 24px">
+    <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,72px)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:620px">
+          <span data-reveal="" style="font-size:17px;font-weight:600;color:#FFD62E">Su Instagram</span>
+          <h2 data-reveal="" data-delay="80" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(52px,7vw,88px);line-height:.95;color:#FFFFFF">Guardali in azione.</h2>
+          <p data-reveal="" data-delay="160" style="margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.72)">Gli ultimi reel dal negozio: prodotti, offerte e spettacoli in cielo.</p>
+        </div>
+        <a data-reveal="" href="https://www.instagram.com/pirotecnica.enea/" target="_blank" rel="noopener noreferrer" style="background:#FFFFFF;color:#1D1D1F;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap" style-hover="background:#FFD62E;color:#1D1D1F">Seguici @pirotecnica.enea</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),360px));justify-content:center;gap:20px">
+        <sc-for list="{{ reels }}" as="r" hint-placeholder-count="2">
+          <article data-reveal="" data-delay="{{ r.delay }}" style="position:relative;border-radius:28px;overflow:hidden;background:#1D1D1F;aspect-ratio:{{ r.ratio }}">
+            <sc-if value="{{ r.isPlaying }}"><iframe src="{{ r.src }}" title="Reel Instagram di Pirotecnica Enea" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="" scrolling="no" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#FFFFFF"></iframe></sc-if>
+            <sc-if value="{{ r.notPlaying }}"><button onClick="{{ r.play }}" aria-label="Guarda il reel {{ r.n }} di Pirotecnica Enea" style="position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;padding:26px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;color:#FFFFFF;background:{{ r.bg }}" style-hover="filter:brightness(1.08)">
+              <span style="display:flex;align-items:center;gap:10px"><img src="assets/logo-320.jpg" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:12px;object-fit:cover"><span style="font-size:14px;font-weight:600">@pirotecnica.enea</span></span>
+              <span aria-hidden="true" style="align-self:center;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.35)"><svg width="28" height="32" viewBox="0 0 12 14"><path d="M1 1.2v11.6c0 .6.7 1 1.2.7l9.3-5.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="#C8090F"/></svg></span>
+              <span style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Instrument Serif',Georgia,serif;font-size:40px;line-height:1">Reel {{ r.n }}</span><span style="font-size:13px;color:rgba(255,255,255,.8)">Tocca per guardarlo qui. Il video si carica da Instagram.</span></span>
+            </button></sc-if>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
   <section id="scritte" ref="{{ signRef }}" aria-label="Scritte luminose" style="background:#0A0A0C;color:#F5F5F7;padding:clamp(110px,14vw,180px) 24px;overflow:hidden">
     <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
       <span data-reveal="" style="font-size:17px;font-weight:600;color:#FFD62E">Su prenotazione</span>
@@ -615,6 +640,7 @@ const SCOPPIO = [
   { items:'Monello · Lupo Pi', one:'1 pezzo €15', twoLabel:'2 pezzi', two:25 },
   { items:'Mini Thunder · Titano · Toro · Ultra', one:'1 pezzo €10', twoLabel:'2 pezzi', two:15 },
 ];
+const REELS = ['DgKphIZIdWt','DSud9OVCDda'];
 const FONTANE = [
   { one:15, two:20 }, { one:10, two:15 }, { one:7, two:10 },
 ];
@@ -652,7 +678,7 @@ const LEGAL = {
   ]},
   cookie: { kicker:'Informativa cookie', title:'Cookie policy', sections:[
     { h:'Cookie tecnici', p:['Utilizziamo solo strumenti tecnici di memorizzazione locale per ricordare le preferenze sui cookie e la conferma dell\'età. Non richiedono consenso (art. 122 Codice Privacy).'] },
-    { h:'Contenuti di terze parti', p:['La mappa delle sedi è fornita da Google Maps (Google Ireland Ltd.) e viene caricata solo dopo il tuo consenso o su tua richiesta esplicita. I video dei prodotti sono ospitati su YouTube (Google Ireland Ltd.) in modalità privacy avanzata e vengono caricati solo quando premi «Guarda il video».'] },
+    { h:'Contenuti di terze parti', p:['La mappa delle sedi è fornita da Google Maps (Google Ireland Ltd.) e viene caricata solo dopo il tuo consenso o su tua richiesta esplicita. I video dei prodotti sono ospitati su YouTube (Google Ireland Ltd.) in modalità privacy avanzata e vengono caricati solo quando premi «Guarda il video». I reel sono ospitati su Instagram (Meta Platforms Ireland Ltd.) e vengono caricati, con i relativi cookie di Instagram, solo quando tocchi un reel.'] },
     { h:'Profilazione e analisi', p:['Il sito non utilizza cookie di profilazione pubblicitaria né strumenti di analisi di terze parti.'] },
     { h:'Gestire il consenso', p:['Puoi modificare il consenso in qualsiasi momento con il pulsante qui sotto o dal link "Preferenze cookie" nel piè di pagina.'] }
   ]},
@@ -672,7 +698,7 @@ const parse = () => ROUTES[(location.hash||'').replace(/^#\/?/,'')] || 'home';
 const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 
 class Component extends DCLogic {
-  state = { page: parse(), intro: 0, lit: 0, words: 0, sign:'AUGURI', signColor:'multi', litN:0, rulesOpen:false, store:0, storeSwap:false, cookie: ls.get('enea_cookie'), age: ls.get('enea_age')==='1', ageDenied:false, mapForced:false, playing:null };
+  state = { page: parse(), intro: 0, lit: 0, words: 0, sign:'AUGURI', signColor:'multi', litN:0, rulesOpen:false, store:0, storeSwap:false, cookie: ls.get('enea_cookie'), age: ls.get('enea_age')==='1', ageDenied:false, mapForced:false, playing:null, reel:null };
   canvasRef = React.createRef(); heroRef = React.createRef(); aboutRef = React.createRef(); prodRef = React.createRef(); railRef = React.createRef(); signRef = React.createRef(); orariRef = React.createRef();
   componentDidMount(){
     document.documentElement.lang = 'it';
@@ -806,6 +832,7 @@ class Component extends DCLogic {
       mixKits: MIX_KITS.map((k,i) => ({ ...k, delay: String(i*80), items: k.items.map(t => ({ t })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sul '+k.name+' da €'+k.price) })),
       razzi: RAZZI.map((r,i) => ({ ...r, delay: String((i%4)*60), hasPieces: !!r.pieces, wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sui razzi '+r.name+' da €'+r.price) })),
       scoppio: SCOPPIO,
+      reels: REELS.map((id,i) => ({ n: i+1, delay: String(i*80), bg: ['linear-gradient(160deg,#C8090F,#1F2FA8)','linear-gradient(160deg,#FFD62E,#C8090F)','linear-gradient(160deg,#1F2FA8,#0A0A0C)'][i%3], isPlaying: s.reel===id, notPlaying: s.reel!==id, ratio: s.reel===id ? '9/15.5' : '9/14', src: 'https://www.instagram.com/reel/'+id+'/embed/', play: () => this.setState({ reel:id }) })),
       busteWa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sulle buste da 5 pezzi assortiti'),
       excaliburWa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sui bengala Excalibur'),
       gatlingWa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sui Gatling da 380 colpi'),
