@@ -183,15 +183,20 @@ img{max-width:100%}
         </div>
       </div>
       <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0;border-radius:28px;overflow:hidden;background:#0A0A0C;color:#F5F5F7">
-        <div style="position:relative;min-height:300px;background:#1D1D1F"><img src="assets/prodotti/offerta-scoppio-trac.jpg" alt="Trac F2 e Trac Rendino F2 — Offerta Scoppio Pirotecnica Enea" loading="lazy" decoding="async" width="900" height="617" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+        <div style="display:grid;grid-template-rows:1fr 1fr;min-height:520px;background:#1D1D1F">
+          <div style="position:relative;overflow:hidden"><img src="assets/prodotti/offerta-scoppio-trac.jpg" alt="Trac F2 e Trac Rendino F2 — Pirotecnica Enea" loading="lazy" decoding="async" width="900" height="616" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+          <div style="position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.08)"><img src="assets/prodotti/offerta-scoppio-petardi.jpg" alt="Monello, Lupo Pi, Mini Thunder, Titano, Toro e Ultra — Pirotecnica Enea" loading="lazy" decoding="async" width="900" height="944" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+        </div>
         <div style="padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:18px">
           <span style="font-size:14px;font-weight:600;color:#FFD62E">Offerta Scoppio</span>
-          <h3 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;color:#FFFFFF">Due trac, <span style="color:#FFD62E">€40.</span></h3>
+          <h3 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;color:#FFFFFF">Più ne prendi, <span style="color:#FFD62E">meno spendi.</span></h3>
           <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:18px;padding:14px 18px"><span style="font-size:16px;font-weight:600">1 Trac Caramella</span><span style="font-size:14px;color:rgba(255,255,255,.65)">15 pezzi</span></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:18px;padding:14px 18px"><span style="font-size:16px;font-weight:600">1 Trac Rendino</span><span style="font-size:14px;color:rgba(255,255,255,.65)">10 pezzi</span></div>
+            <sc-for list="{{ scoppio }}" as="o"><div style="background:rgba(255,255,255,.08);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:16px;font-weight:600;line-height:1.35">{{ o.items }}</span>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><span style="font-size:14px;color:rgba(255,255,255,.65)">{{ o.one }}</span><span style="font-size:15px;font-weight:600">{{ o.twoLabel }} <span style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;color:#FFD62E">€{{ o.two }}</span></span></div>
+            </div></sc-for>
           </div>
-          <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.75)">Singolo €25. Categoria F2: vendita solo ai maggiorenni. L'offerta può essere soggetta a cambiamento.</p>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.7)">Articoli di categoria F2 e P1: vendita solo ai maggiorenni. Le offerte possono essere soggette a cambiamento.</p>
           <a href="{{ scoppioWa }}" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;font-size:15px;font-weight:500;color:#FFD62E" style-hover="text-decoration:underline">Chiedi maggiori informazioni ›</a>
         </div>
       </div>
@@ -520,7 +525,7 @@ img{max-width:100%}
 <h2>Razzi</h2>
 <p>Rocket Mania, 30 razzi: 80 € · Monsters Rockets: 25 € · Diabolo JR8: 15 € · Gundam Rockets: 15 € · Whistling Bang: 15 € · Diabolo JR4: 12 € · Snake Rockets: 10 €.</p>
 <h2>Offerta Scoppio</h2>
-<p>1 Trac Caramella + 1 Trac Rendino a 40 € (singolo 25 €). Categoria F2, solo maggiorenni.</p>
+<p>1 Trac Caramella + 1 Trac Rendino a 40 € (singolo 25 €) · Monello e Lupo Pi: 1 pezzo 15 €, 2 pezzi 25 € · Mini Thunder, Titano, Toro e Ultra: 1 pezzo 10 €, 2 pezzi 15 €. Solo maggiorenni.</p>
 <h2>Fontane in offerta</h2>
 <p>2 pezzi a 20 €, 15 € o 10 € a seconda dello scaffale.</p>
 <h2>Le nostre sedi</h2>
@@ -565,6 +570,11 @@ const RAZZI = [
   { name:'Whistling Bang', brand:'SR Pyro', pieces:'', price:15, photo:'assets/prodotti/razzi-whistling-bang.jpg' },
   { name:'Diabolo JR4', brand:'Jorge', pieces:'12 razzi', price:12, photo:'assets/prodotti/razzi-diabolo-jr4.jpg' },
   { name:'Snake Rockets', brand:'Volpe', pieces:'4 razzi', price:10, photo:'assets/prodotti/razzi-snake.jpg' },
+];
+const SCOPPIO = [
+  { items:'1 Trac Caramella (15 pezzi) + 1 Trac Rendino (10 pezzi)', one:'Singolo €25', twoLabel:'Tutti e due', two:40 },
+  { items:'Monello · Lupo Pi', one:'1 pezzo €15', twoLabel:'2 pezzi', two:25 },
+  { items:'Mini Thunder · Titano · Toro · Ultra', one:'1 pezzo €10', twoLabel:'2 pezzi', two:15 },
 ];
 const FONTANE = [
   { one:15, two:20 }, { one:10, two:15 }, { one:7, two:10 },
@@ -756,7 +766,8 @@ class Component extends DCLogic {
       offers: OFFERS.map((o,i) => ({ ...o, save: o.was - o.price, best: !!o.best, delay: String(i*80), bg: o.best ? '#FFD62E' : '#F5F5F7', items: o.items.map(([l,p]) => ({ l, p })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sull\'offerta batterie da €'+o.price) })),
       mixKits: MIX_KITS.map((k,i) => ({ ...k, delay: String(i*80), items: k.items.map(t => ({ t })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sul '+k.name+' da €'+k.price) })),
       razzi: RAZZI.map((r,i) => ({ ...r, delay: String((i%4)*60), hasPieces: !!r.pieces, wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sui razzi '+r.name+' da €'+r.price) })),
-      scoppioWa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sull\'Offerta Scoppio da €40'),
+      scoppio: SCOPPIO,
+      scoppioWa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sull\'Offerta Scoppio'),
       fontane: FONTANE, fontaneWa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sulle fontane in offerta'),
       batteries: BATTERIES.map((b,i) => ({ ...b, delay: String(i*80), canPlay: !!b.video && s.playing!==b.name, isPlaying: !!b.video && s.playing===b.name, notPlaying: s.playing!==b.name, showBadge: !!b.shots && s.playing!==b.name, alt: 'Batteria '+b.name+(b.shots ? ' da '+b.shots+' colpi' : '')+' — Pirotecnica Enea', ratio: s.playing===b.name ? '16/9' : '2.4/1', videoSrc: b.video ? 'https://www.youtube-nocookie.com/embed/'+b.video+'?autoplay=1&rel=0&playsinline=1' : '', play: () => this.setState({ playing:b.name }), hasPhoto: !!b.photo, noPhoto: !b.photo, specs: b.specs.map(t => ({ t })), priceLabel: b.price ? '€'+b.price : 'Prezzo in negozio', priceSize: b.price ? '52px' : '28px', wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei informazioni sulla batteria '+b.name+(b.shots ? ' da '+b.shots+' colpi' : '')) })),
       scrollPrev: () => this.railRef.current && this.railRef.current.scrollBy({ left:-360, behavior:'smooth' }),
