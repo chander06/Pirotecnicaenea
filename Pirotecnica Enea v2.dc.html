@@ -168,6 +168,18 @@ img{max-width:100%}
           </article>
         </sc-for>
       </div>
+      <div data-reveal="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0;border-radius:28px;overflow:hidden;background:#FFD62E">
+        <div style="position:relative;min-height:320px;background:#E3E3E8"><img src="assets/prodotti/fontane-offerta.jpg" alt="Scaffale delle fontane in offerta — Pirotecnica Enea" loading="lazy" decoding="async" width="1000" height="1007" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+        <div style="padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:18px">
+          <span style="font-size:14px;font-weight:600;color:#1F2FA8">Fontane in offerta</span>
+          <h3 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;color:#C8090F">Prendine due.</h3>
+          <p style="margin:0;font-size:17px;line-height:1.5;color:#1D1D1F">Tante fontane diverse, divise per scaffale: con due pezzi paghi molto meno.</p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ fontane }}" as="f"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:#FFFFFF;border-radius:18px;padding:14px 18px"><span style="font-size:15px;color:#3A3A3C">1 pezzo €{{ f.one }}</span><span style="font-size:17px;font-weight:600;color:#1D1D1F">2 pezzi <span style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;color:#C8090F">€{{ f.two }}</span></span></div></sc-for>
+          </div>
+          <a href="{{ fontaneWa }}" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;font-size:15px;font-weight:500;color:#C8090F" style-hover="text-decoration:underline">Chiedi maggiori informazioni ›</a>
+        </div>
+      </div>
       <div style="display:flex;flex-direction:column;gap:28px">
         <div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
           <h3 data-reveal="" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;color:#1D1D1F">Kit mix.</h3>
@@ -229,6 +241,33 @@ img{max-width:100%}
         </sc-for>
       </div>
       <p data-reveal="" style="margin:0;font-size:13px;line-height:1.5;color:#6E6E73">Disponibilità limitata e prezzi soggetti a variazione: chiedi su WhatsApp prima di passare in negozio.</p>
+    </div>
+  </section>
+
+  <section id="razzi" aria-label="Razzi" style="background:#FFFFFF;padding:clamp(110px,14vw,180px) 24px">
+    <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,72px)">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:640px">
+        <span data-reveal="" style="font-size:17px;font-weight:600;color:#C8090F">Razzi</span>
+        <h2 data-reveal="" data-delay="80" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(52px,7vw,88px);line-height:.95;color:#1D1D1F">Su, fino alle stelle.</h2>
+        <p data-reveal="" data-delay="160" style="margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:#3A3A3C;text-wrap:pretty">Confezioni di razzi colorati, con fischio o crepitio, dai set piccoli fino all'assortimento da 30 pezzi.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
+        <sc-for list="{{ razzi }}" as="r" hint-placeholder-count="6">
+          <article data-reveal="" data-delay="{{ r.delay }}" style="background:#F5F5F7;border-radius:28px;overflow:hidden;display:flex;flex-direction:column">
+            <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:#ECECF0">
+              <img src="{{ r.photo }}" alt="{{ r.name }} — Pirotecnica Enea" loading="lazy" decoding="async" style="position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain">
+              <span style="position:absolute;top:14px;left:14px;background:#C8090F;color:#FFFFFF;font-family:'Instrument Serif',Georgia,serif;font-size:30px;line-height:1;padding:7px 14px 9px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.2)">€{{ r.price }}</span>
+            </div>
+            <div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1">
+              <span style="font-size:12px;font-weight:600;color:#1F2FA8;letter-spacing:.02em">{{ r.brand }}</span>
+              <h3 style="margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:#1D1D1F">{{ r.name }}</h3>
+              <sc-if value="{{ r.hasPieces }}"><span style="align-self:flex-start;background:#FFFFFF;color:#1D1D1F;font-size:14px;font-weight:500;padding:6px 11px;border-radius:999px">{{ r.pieces }}</span></sc-if>
+              <a href="{{ r.wa }}" target="_blank" rel="noopener noreferrer" style="margin-top:auto;padding-top:6px;font-size:15px;font-weight:500" style-hover="text-decoration:underline">Chiedi maggiori informazioni ›</a>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <p data-reveal="" style="margin:0;font-size:13px;line-height:1.5;color:#6E6E73">Disponibilità limitata e prezzi soggetti a variazione. L'età minima di vendita è indicata su ogni confezione.</p>
     </div>
   </section>
 
@@ -471,8 +510,23 @@ const MIX_KITS = [
   { name:'Valigetta assortita', price:10, photo:'assets/prodotti/kit-valigetta-fronte.jpg', items:['Codino matto (8 pezzi)','Pallina flash (9 pezzi)','Bon Bon Flash (10 pezzi)','Mini cicciolo con miccia (50 pezzi)','Pop Pop Big (50 pezzi)'] },
 ];
 const BATTERIES = [
+  { name:'Heroes Fireworks', shots:280, specs:[], price:200, photo:'assets/prodotti/batteria-heroes.jpg' },
+  { name:'King Arthur', shots:130, specs:['Calibro 25 e 30 mm','Circa 100 secondi'], price:220, photo:'assets/prodotti/batteria-king-arthur.jpg', video:'y9WCh-AoIGQ' },
   { name:'Star Wars', shots:148, specs:['Calibro 20 e 30 mm','Circa 120 secondi'], price:200, photo:'assets/prodotti/batteria-star-wars.jpg', video:'VprvZrI1UZU' },
-  { name:'Lion', shots:111, specs:['Calibro 25 e 30 mm','Circa 80 secondi'] },
+  { name:'Lion', shots:111, specs:['Calibro 25 e 30 mm','Circa 80 secondi'], price:200, photo:'assets/prodotti/batteria-lion.jpg' },
+  { name:'Bright Starry Sky', shots:100, specs:[], price:60, photo:'assets/prodotti/batteria-bright-starry-sky.jpg' },
+];
+const RAZZI = [
+  { name:'Rocket Mania', brand:'Weco', pieces:'30 razzi assortiti', price:80, photo:'assets/prodotti/razzi-rocket-mania.jpg' },
+  { name:'Monsters Rockets', brand:'Volpe', pieces:'7 razzi', price:25, photo:'assets/prodotti/razzi-monsters.jpg' },
+  { name:'Diabolo JR8', brand:'Jorge', pieces:'12 razzi', price:15, photo:'assets/prodotti/razzi-diabolo-jr8.jpg' },
+  { name:'Gundam Rockets', brand:'Volpe', pieces:'', price:15, photo:'assets/prodotti/razzi-gundam.jpg' },
+  { name:'Whistling Bang', brand:'SR Pyro', pieces:'', price:15, photo:'assets/prodotti/razzi-whistling-bang.jpg' },
+  { name:'Diabolo JR4', brand:'Jorge', pieces:'12 razzi', price:12, photo:'assets/prodotti/razzi-diabolo-jr4.jpg' },
+  { name:'Snake Rockets', brand:'Volpe', pieces:'4 razzi', price:10, photo:'assets/prodotti/razzi-snake.jpg' },
+];
+const FONTANE = [
+  { one:15, two:20 }, { one:10, two:15 }, { one:7, two:10 },
 ];
 const PRODUCTS = [
   { id:'batterie', tag:'F2 · F3', name:'Batterie', desc:'Sequenze automatiche con un\'unica accensione, dai compatti ai grandi finali.' },
@@ -637,7 +691,7 @@ class Component extends DCLogic {
     const sign = (s.sign || ' ').toUpperCase();
     const sc = SIGN_COLORS.find(c => c.k===s.signColor) || SIGN_COLORS[0];
     const store = STORES[s.store];
-    const navDef = [['Chi siamo','chi-siamo'],['Prodotti','prodotti'],['Offerte','offerte'],['Scritte luminose','scritte'],['Sicurezza','sicurezza'],['Orari e sedi','orari']];
+    const navDef = [['Chi siamo','chi-siamo'],['Prodotti','prodotti'],['Offerte','offerte'],['Razzi','razzi'],['Scritte luminose','scritte'],['Sicurezza','sicurezza'],['Orari e sedi','orari']];
     return {
       canvasRef:this.canvasRef, heroRef:this.heroRef, aboutRef:this.aboutRef, prodRef:this.prodRef, railRef:this.railRef, signRef:this.signRef, orariRef:this.orariRef,
       nav: navDef.map(([label,id],i) => ({ label, href:'#'+id, delay: String(i*50), onClick:(e) => { e.preventDefault(); this.setState({ menuOpen:false }); this.scrollToId(id); } })),
@@ -660,6 +714,8 @@ class Component extends DCLogic {
       products: PRODUCTS.map((p,i) => ({ ...p, hasPhoto: !!p.photo, noPhoto: !p.photo, tileBg: ['#FFD62E','#C8090F','#1F2FA8'][i%3], tileInk: ['#C8090F','#FFFFFF','#FFD62E'][i%3], wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei informazioni su: '+p.name) })),
       offers: OFFERS.map((o,i) => ({ ...o, save: o.was - o.price, best: !!o.best, delay: String(i*80), bg: o.best ? '#FFD62E' : '#F5F5F7', items: o.items.map(([l,p]) => ({ l, p })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sull\'offerta batterie da €'+o.price) })),
       mixKits: MIX_KITS.map((k,i) => ({ ...k, delay: String(i*80), items: k.items.map(t => ({ t })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sul '+k.name+' da €'+k.price) })),
+      razzi: RAZZI.map((r,i) => ({ ...r, delay: String((i%4)*60), hasPieces: !!r.pieces, wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sui razzi '+r.name+' da €'+r.price) })),
+      fontane: FONTANE, fontaneWa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sulle fontane in offerta'),
       batteries: BATTERIES.map((b,i) => ({ ...b, delay: String(i*80), canPlay: !!b.video && s.playing!==b.name, isPlaying: !!b.video && s.playing===b.name, notPlaying: s.playing!==b.name, ratio: s.playing===b.name ? '16/9' : '2.4/1', videoSrc: b.video ? 'https://www.youtube-nocookie.com/embed/'+b.video+'?autoplay=1&rel=0&playsinline=1' : '', play: () => this.setState({ playing:b.name }), hasPhoto: !!b.photo, noPhoto: !b.photo, specs: b.specs.map(t => ({ t })), priceLabel: b.price ? '€'+b.price : 'Prezzo in negozio', priceSize: b.price ? '52px' : '28px', wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei informazioni sulla batteria '+b.name+' da '+b.shots+' colpi') })),
       scrollPrev: () => this.railRef.current && this.railRef.current.scrollBy({ left:-360, behavior:'smooth' }),
       scrollNext: () => this.railRef.current && this.railRef.current.scrollBy({ left:360, behavior:'smooth' }),
