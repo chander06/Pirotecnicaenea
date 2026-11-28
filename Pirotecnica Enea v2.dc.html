@@ -168,7 +168,30 @@ img{max-width:100%}
           </article>
         </sc-for>
       </div>
-      <p data-reveal="" style="margin:0;font-size:13px;line-height:1.5;color:#6E6E73">Prezzi in negozio, fino a esaurimento scorte. Le offerte sono soggette a cambiamento.</p>
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
+          <h3 data-reveal="" style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1;color:#1D1D1F">Kit mix.</h3>
+          <p data-reveal="" data-delay="80" style="margin:0;font-size:17px;line-height:1.5;color:#3A3A3C;text-wrap:pretty">Un po' di tutto in una sola confezione: popper, fontane, petardi e bengala per festeggiare in compagnia.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px">
+          <sc-for list="{{ mixKits }}" as="k" hint-placeholder-count="3">
+            <article data-reveal="" data-delay="{{ k.delay }}" style="background:#F5F5F7;border-radius:28px;overflow:hidden;display:flex;flex-direction:column">
+              <div style="position:relative;aspect-ratio:1;background:#E3E3E8;overflow:hidden">
+                <img src="{{ k.photo }}" alt="{{ k.name }} — Pirotecnica Enea" loading="lazy" decoding="async" width="900" height="900" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+                <span style="position:absolute;top:16px;left:16px;background:#C8090F;color:#FFFFFF;font-family:'Instrument Serif',Georgia,serif;font-size:34px;line-height:1;padding:8px 16px 10px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.2)">€{{ k.price }}</span>
+              </div>
+              <div style="padding:24px 26px 26px;display:flex;flex-direction:column;gap:14px;flex:1">
+                <h4 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:#1D1D1F">{{ k.name }}</h4>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px;color:#3A3A3C">
+                  <sc-for list="{{ k.items }}" as="it"><li style="display:flex;gap:10px"><span aria-hidden="true" style="color:#C8090F">•</span><span>{{ it.t }}</span></li></sc-for>
+                </ul>
+                <a href="{{ k.wa }}" target="_blank" rel="noopener noreferrer" style="margin-top:auto;padding-top:6px;font-size:15px;font-weight:500" style-hover="text-decoration:underline">Chiedi maggiori informazioni ›</a>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </div>
+      <p data-reveal="" style="margin:0;font-size:13px;line-height:1.5;color:#6E6E73">Prezzi in negozio, fino a esaurimento scorte. Le offerte sono soggette a cambiamento. L'età minima di vendita è indicata su ogni confezione.</p>
     </div>
   </section>
 
@@ -182,10 +205,12 @@ img{max-width:100%}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
         <sc-for list="{{ batteries }}" as="b" hint-placeholder-count="2">
           <article data-reveal="" data-delay="{{ b.delay }}" style="background:#FFFFFF;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 12px rgba(0,0,0,.04)" style-hover="box-shadow:0 18px 50px rgba(0,0,0,.10)">
-            <div style="position:relative;aspect-ratio:2.4/1;background:#0A0A0C;overflow:hidden">
+            <div style="position:relative;aspect-ratio:{{ b.ratio }};background:#0A0A0C;overflow:hidden;transition:aspect-ratio .3s ease">
               <sc-if value="{{ b.hasPhoto }}"><img src="{{ b.photo }}" alt="Batteria {{ b.name }} da {{ b.shots }} colpi — Pirotecnica Enea" loading="lazy" decoding="async" width="1200" height="441" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
               <sc-if value="{{ b.noPhoto }}"><div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 26px;background:#1F2FA8"><span style="font-size:12px;font-weight:600;color:#FFD62E">Pirotecnica Enea</span><span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(52px,6vw,72px);line-height:.9;color:#FFD62E">{{ b.name }}</span></div></sc-if>
-              <span style="position:absolute;top:16px;right:16px;background:rgba(10,10,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#FFFFFF;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px">{{ b.shots }} colpi</span>
+              <sc-if value="{{ b.notPlaying }}"><span style="position:absolute;top:16px;right:16px;background:rgba(10,10,12,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#FFFFFF;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px">{{ b.shots }} colpi</span></sc-if>
+              <sc-if value="{{ b.canPlay }}"><button onClick="{{ b.play }}" aria-label="Guarda il video della batteria {{ b.name }}" style="position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:rgba(255,255,255,.94);color:#1D1D1F;padding:8px 16px 8px 8px;border-radius:999px;font-size:15px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)" style-hover="background:#FFFFFF;transform:scale(1.04)"><span aria-hidden="true" style="width:32px;height:32px;border-radius:50%;background:#C8090F;display:flex;align-items:center;justify-content:center"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.2v11.6c0 .6.7 1 1.2.7l9.3-5.8c.5-.3.5-1.1 0-1.4L2.2.5C1.7.2 1 .6 1 1.2z" fill="#FFFFFF"/></svg></span>Guarda il video</button></sc-if>
+              <sc-if value="{{ b.isPlaying }}"><iframe src="{{ b.videoSrc }}" title="Video della batteria {{ b.name }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></sc-if>
             </div>
             <div style="padding:26px 28px 28px;display:flex;flex-direction:column;gap:18px;flex:1">
               <div style="display:flex;flex-direction:column;gap:6px">
@@ -203,7 +228,7 @@ img{max-width:100%}
           </article>
         </sc-for>
       </div>
-      <p data-reveal="" style="margin:0;font-size:13px;line-height:1.5;color:#6E6E73">Disponibilità limitata: chiedi su WhatsApp prima di passare in negozio.</p>
+      <p data-reveal="" style="margin:0;font-size:13px;line-height:1.5;color:#6E6E73">Disponibilità limitata e prezzi soggetti a variazione: chiedi su WhatsApp prima di passare in negozio.</p>
     </div>
   </section>
 
@@ -440,8 +465,13 @@ const OFFERS = [
   { title:'Kit 4 batterie', price:70, was:115, items:[[16,15],[25,25],[36,35],['49/50',40]], meta:'Oltre 125 lanci · circa 130 secondi' },
   { title:'Kit 5 batterie', price:90, was:165, items:[[16,15],[25,25],[36,35],[50,40],[100,50]], meta:'227 lanci · circa 220 secondi', best:true },
 ];
+const MIX_KITS = [
+  { name:'Kit festa', price:5, photo:'assets/prodotti/kit-busta-5.jpg', items:['Candela magica (20 pezzi)','Pistola popper (2 pezzi)','Cono popper (3 pezzi)','Bon Bon Flash (10 pezzi)','Magnum'] },
+  { name:'Kit mix grande', price:10, photo:'assets/prodotti/kit-busta-10.jpg', items:['Fontana Butterfly','Mega Magnum (15 pezzi)','Magnum','Bottiglietta lancia stelle filanti (4 pezzi)','Pistola popper','Codino matto e altro ancora'] },
+  { name:'Valigetta assortita', price:10, photo:'assets/prodotti/kit-valigetta.jpg', items:['Codino matto (8 pezzi)','Pallina flash (9 pezzi)','Bon Bon Flash (10 pezzi)','Mini cicciolo con miccia (50 pezzi)','Pop Pop Big (50 pezzi)'] },
+];
 const BATTERIES = [
-  { name:'Star Wars', shots:148, specs:['Calibro 20 e 30 mm','Circa 120 secondi'], price:200, photo:'assets/prodotti/batteria-star-wars.jpg' },
+  { name:'Star Wars', shots:148, specs:['Calibro 20 e 30 mm','Circa 120 secondi'], price:200, photo:'assets/prodotti/batteria-star-wars.jpg', video:'VprvZrI1UZU' },
   { name:'Lion', shots:111, specs:['Calibro 25 e 30 mm','Circa 80 secondi'] },
 ];
 const PRODUCTS = [
@@ -478,7 +508,7 @@ const LEGAL = {
   ]},
   cookie: { kicker:'Informativa cookie', title:'Cookie policy', sections:[
     { h:'Cookie tecnici', p:['Utilizziamo solo strumenti tecnici di memorizzazione locale per ricordare le preferenze sui cookie e la conferma dell\'età. Non richiedono consenso (art. 122 Codice Privacy).'] },
-    { h:'Contenuti di terze parti', p:['La mappa delle sedi è fornita da Google Maps (Google Ireland Ltd.) e viene caricata solo dopo il tuo consenso o su tua richiesta esplicita.'] },
+    { h:'Contenuti di terze parti', p:['La mappa delle sedi è fornita da Google Maps (Google Ireland Ltd.) e viene caricata solo dopo il tuo consenso o su tua richiesta esplicita. I video dei prodotti sono ospitati su YouTube (Google Ireland Ltd.) in modalità privacy avanzata e vengono caricati solo quando premi «Guarda il video».'] },
     { h:'Profilazione e analisi', p:['Il sito non utilizza cookie di profilazione pubblicitaria né strumenti di analisi di terze parti.'] },
     { h:'Gestire il consenso', p:['Puoi modificare il consenso in qualsiasi momento con il pulsante qui sotto o dal link "Preferenze cookie" nel piè di pagina.'] }
   ]},
@@ -498,7 +528,7 @@ const parse = () => ROUTES[(location.hash||'').replace(/^#\/?/,'')] || 'home';
 const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 
 class Component extends DCLogic {
-  state = { page: parse(), intro: 0, lit: 0, words: 0, sign:'AUGURI', signColor:'multi', litN:0, rulesOpen:false, store:0, storeSwap:false, cookie: ls.get('enea_cookie'), age: ls.get('enea_age')==='1', ageDenied:false, mapForced:false };
+  state = { page: parse(), intro: 0, lit: 0, words: 0, sign:'AUGURI', signColor:'multi', litN:0, rulesOpen:false, store:0, storeSwap:false, cookie: ls.get('enea_cookie'), age: ls.get('enea_age')==='1', ageDenied:false, mapForced:false, playing:null };
   canvasRef = React.createRef(); heroRef = React.createRef(); aboutRef = React.createRef(); prodRef = React.createRef(); railRef = React.createRef(); signRef = React.createRef(); orariRef = React.createRef();
   componentDidMount(){
     document.documentElement.lang = 'it';
@@ -629,7 +659,8 @@ class Component extends DCLogic {
       pillars: [ { t:'Ogni tipo', d:'Batterie, fontane, razzi, bengala, coni da 6 metri e molto altro.' }, { t:'Due sedi', d:'Campoleone (Lanuvio) e Aprilia: scegli quella più comoda.' }, { t:'Prezzi top', d:'I prezzi più competitivi del Lazio, senza rinunciare alla qualità.' } ],
       products: PRODUCTS.map((p,i) => ({ ...p, hasPhoto: !!p.photo, noPhoto: !p.photo, tileBg: ['#FFD62E','#C8090F','#1F2FA8'][i%3], tileInk: ['#C8090F','#FFFFFF','#FFD62E'][i%3], wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei informazioni su: '+p.name) })),
       offers: OFFERS.map((o,i) => ({ ...o, save: o.was - o.price, best: !!o.best, delay: String(i*80), bg: o.best ? '#FFD62E' : '#F5F5F7', items: o.items.map(([l,p]) => ({ l, p })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sull\'offerta batterie da €'+o.price) })),
-      batteries: BATTERIES.map((b,i) => ({ ...b, delay: String(i*80), hasPhoto: !!b.photo, noPhoto: !b.photo, specs: b.specs.map(t => ({ t })), priceLabel: b.price ? '€'+b.price : 'Prezzo in negozio', priceSize: b.price ? '52px' : '28px', wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei informazioni sulla batteria '+b.name+' da '+b.shots+' colpi') })),
+      mixKits: MIX_KITS.map((k,i) => ({ ...k, delay: String(i*80), items: k.items.map(t => ({ t })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sul '+k.name+' da €'+k.price) })),
+      batteries: BATTERIES.map((b,i) => ({ ...b, delay: String(i*80), canPlay: !!b.video && s.playing!==b.name, isPlaying: !!b.video && s.playing===b.name, notPlaying: s.playing!==b.name, ratio: s.playing===b.name ? '16/9' : '2.4/1', videoSrc: b.video ? 'https://www.youtube-nocookie.com/embed/'+b.video+'?autoplay=1&rel=0&playsinline=1' : '', play: () => this.setState({ playing:b.name }), hasPhoto: !!b.photo, noPhoto: !b.photo, specs: b.specs.map(t => ({ t })), priceLabel: b.price ? '€'+b.price : 'Prezzo in negozio', priceSize: b.price ? '52px' : '28px', wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei informazioni sulla batteria '+b.name+' da '+b.shots+' colpi') })),
       scrollPrev: () => this.railRef.current && this.railRef.current.scrollBy({ left:-360, behavior:'smooth' }),
       scrollNext: () => this.railRef.current && this.railRef.current.scrollBy({ left:360, behavior:'smooth' }),
       letters: sign.split('').map((ch,i) => { const on = i < s.litN; const c = sc.c || MULTI[i%MULTI.length]; return { ch: ch===' ' ? '\u00A0' : ch, color: on ? c : '#26262A', glow: on ? `0 0 6px ${c}, 0 0 22px ${c}, 0 0 60px ${c}` : 'none', tf: on ? 'translateY(0) scale(1)' : 'translateY(10px) scale(.94)' }; }),
