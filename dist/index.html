@@ -39,6 +39,7 @@ a:hover{color:#1D1D1F}
 input,button{font-family:inherit}
 img{max-width:100%}
 :focus-visible{outline:2px solid #1F2FA8;outline-offset:3px;border-radius:6px}
+@keyframes sblIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 <link rel="preload" as="image" href="assets/logo-320.jpg">
@@ -556,8 +557,31 @@ img{max-width:100%}
       <span>Copyright © 2026 Pirotecnica Enea S.r.l. Tutti i diritti riservati.</span>
       <span>P.IVA e C.F. 11139091000</span>
     </div>
+    <p style="margin:-10px 0 0;font-size:12px;color:#86868B">Sito realizzato da <a href="https://thesblcompany.com" target="_blank" rel="noopener" onClick="{{ openSbl }}" style="color:#1D1D1F;font-weight:600;text-decoration:underline;text-decoration-color:#FFD62E;text-decoration-thickness:2px;text-underline-offset:3px;display:inline-block;padding:8px 0">The SBL Company</a></p>
   </div>
 </footer>
+
+<sc-if value="{{ sblOpen }}">
+  <div role="dialog" aria-modal="true" aria-labelledby="sbl-t" style="position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px">
+    <button type="button" aria-label="Chiudi" tabindex="-1" onClick="{{ closeSbl }}" style="position:absolute;inset:0;border:0;padding:0;background:rgba(20,20,18,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:default"></button>
+    <div style="position:relative;width:100%;max-width:440px;max-height:calc(100svh - 32px);overflow:auto;background:#FFFFFF;border-radius:28px;padding:34px 26px 26px;box-shadow:0 40px 100px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:14px;animation:sblIn .45s cubic-bezier(.2,.8,.2,1)">
+      <button type="button" aria-label="Chiudi" onClick="{{ closeSbl }}" style="position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:#F2F2F4;color:#1D1D1F;font-size:24px;line-height:1;cursor:pointer">×</button>
+      <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:24px;color:#C8090F;transform:rotate(-2deg);transform-origin:left;align-self:flex-start">ti piace questo sito?</span>
+      <h2 id="sbl-t" style="margin:0;font-size:30px;line-height:1.02;letter-spacing:-.03em;font-weight:700;color:#1D1D1F">L’abbiamo fatto noi, SBL.</h2>
+      <p style="margin:0;font-size:15px;line-height:1.5;color:#3A3A3C">Siamo una web agency per piccole e medie imprese italiane: siti su misura, pensati prima di tutto per il telefono, con la SEO inclusa.</p>
+      <ul style="list-style:none;padding:0;margin:2px 0 0;display:grid;gap:8px;font-size:15px;font-weight:600;color:#1D1D1F">
+        <li style="display:flex;gap:10px;align-items:baseline"><span aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#FFD62E;box-shadow:0 0 0 2px #C8090F inset"></span>Design su misura, niente template</li>
+        <li style="display:flex;gap:10px;align-items:baseline"><span aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#FFD62E;box-shadow:0 0 0 2px #C8090F inset"></span>Pagamento unico, nessun canone obbligatorio</li>
+        <li style="display:flex;gap:10px;align-items:baseline"><span aria-hidden="true" style="flex:none;width:9px;height:9px;border-radius:50%;background:#FFD62E;box-shadow:0 0 0 2px #C8090F inset"></span>Prima chiamata gratuita e senza impegno</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+        <a href="https://wa.me/393773796679?text=Ciao%20SBL!%20Ho%20visto%20il%20sito%20di%20Pirotecnica%20Enea%20e%20vorrei%20un%20preventivo%20per%20il%20mio%20sito." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;flex:1 1 100%;background:#1D1D1F;color:#FFFFFF">Chiedi un preventivo</a>
+        <a href="https://www.instagram.com/thesblcompany/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;flex:1 1 0;border:1px solid #D2D2D7;color:#1D1D1F">Instagram</a>
+        <a href="https://thesblcompany.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;flex:1 1 0;border:1px solid #D2D2D7;color:#1D1D1F">Il nostro sito</a>
+      </div>
+    </div>
+  </div>
+</sc-if>
 
 <sc-if value="{{ showCookie }}">
   <div role="dialog" aria-label="Preferenze cookie" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:520px;margin:0 auto;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(0,0,0,.06);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:12px">
@@ -618,6 +642,7 @@ img{max-width:100%}
 <h2>Orari e contatti</h2>
 <p>Orario continuato a fine anno e durante le festività; nel resto dell'anno su appuntamento.<br>Tel. <a href="tel:+393206708992">320 670 8992</a> · <a href="tel:+39069374301">06 937 43 01</a> · <a href="https://wa.me/393206708992">WhatsApp</a> · <a href="https://www.instagram.com/pirotecnica.enea/">Instagram</a></p>
 <p style="font-size:13px;color:#6E6E73">P.IVA e C.F. 11139091000 · Articoli F1 dai 14 anni, F2 e F3 solo maggiorenni. Per la versione completa del sito attiva JavaScript.</p>
+<p style="font-size:12px;color:#86868B">Sito realizzato da <a href="https://thesblcompany.com">The SBL Company</a></p>
 </div>
 <script type="text/x-dc" data-dc-script data-props="{&quot;intro&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Animazioni&quot;},&quot;fireworksDensity&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;min&quot;:0,&quot;max&quot;:10,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Animazioni&quot;},&quot;ageGate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comportamento&quot;}}">
 const WA = 'https://wa.me/393206708992';
@@ -728,7 +753,7 @@ const parse = () => ROUTES[(location.hash||'').replace(/^#\/?/,'')] || 'home';
 const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 
 class Component extends DCLogic {
-  state = { page: parse(), intro: 0, lit: 0, words: 0, sign:'AUGURI', signColor:'multi', litN:0, rulesOpen:false, store:0, storeSwap:false, cookie: ls.get('enea_cookie'), age: ls.get('enea_age')==='1', ageDenied:false, mapForced:false, playing:null, reel:null };
+  state = { page: parse(), intro: 0, lit: 0, words: 0, sign:'AUGURI', signColor:'multi', litN:0, rulesOpen:false, store:0, storeSwap:false, cookie: ls.get('enea_cookie'), age: ls.get('enea_age')==='1', ageDenied:false, mapForced:false, playing:null, reel:null, sblOpen:false };
   canvasRef = React.createRef(); heroRef = React.createRef(); aboutRef = React.createRef(); prodRef = React.createRef(); railRef = React.createRef(); signRef = React.createRef(); orariRef = React.createRef();
   componentDidMount(){
     document.documentElement.lang = 'it';
@@ -739,6 +764,8 @@ class Component extends DCLogic {
     this.reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.onHash = () => { this.setState({ page: parse() }); window.scrollTo(0,0); };
     window.addEventListener('hashchange', this.onHash);
+    this.onKey = e => { if(e.key==='Escape' && this.state.sblOpen) this.setState({ sblOpen:false }); };
+    window.addEventListener('keydown', this.onKey);
     this.onScroll = () => { if(!this.ticking){ this.ticking=true; requestAnimationFrame(() => { this.ticking=false; this.scrollFx(); }); } };
     window.addEventListener('scroll', this.onScroll, { passive:true }); window.addEventListener('resize', this.onScroll);
     this.pending = []; this.introDone = false;
@@ -753,7 +780,7 @@ class Component extends DCLogic {
     this.scrollFx();
   }
   componentDidUpdate(){ this.bindReveals(); }
-  componentWillUnmount(){ this.mq && (this.mq.removeEventListener ? this.mq.removeEventListener('change', this.onMq) : this.mq.removeListener(this.onMq)); window.removeEventListener('hashchange', this.onHash); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); cancelAnimationFrame(this.raf); (this.t||[]).forEach(clearTimeout); clearInterval(this.litTimer); this.io && this.io.disconnect(); }
+  componentWillUnmount(){ this.mq && (this.mq.removeEventListener ? this.mq.removeEventListener('change', this.onMq) : this.mq.removeListener(this.onMq)); window.removeEventListener('hashchange', this.onHash); window.removeEventListener('keydown', this.onKey); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); cancelAnimationFrame(this.raf); (this.t||[]).forEach(clearTimeout); clearInterval(this.litTimer); this.io && this.io.disconnect(); }
   finishIntro(){
     this.introDone = true;
     const c = this.canvasRef.current;
@@ -889,6 +916,9 @@ class Component extends DCLogic {
       acceptAll: () => { ls.set('enea_cookie','all'); this.setState({ cookie:'all' }); },
       acceptNecessary: () => { ls.set('enea_cookie','necessary'); this.setState({ cookie:'necessary', mapForced:false }); },
       reopenCookies: () => this.setState({ cookie:null }),
+      sblOpen: s.sblOpen,
+      openSbl: (e) => { e && e.preventDefault && e.preventDefault(); this.setState({ sblOpen:true }); },
+      closeSbl: () => this.setState({ sblOpen:false }),
       showAge: ageGate && !s.age && s.intro>=2, ageDenied: s.ageDenied,
       ageYes: () => { ls.set('enea_age','1'); this.setState({ age:true }); },
       ageNo: () => this.setState({ ageDenied:true })
