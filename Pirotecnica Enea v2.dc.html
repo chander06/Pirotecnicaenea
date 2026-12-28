@@ -160,10 +160,11 @@ img{max-width:100%}
             </div>
             <div style="display:flex;flex-direction:column;gap:6px">
               <span style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(64px,7vw,80px);line-height:.9;color:#C8090F">€{{ o.price }}</span>
-              <span style="font-size:15px;color:#6E6E73">anziché <s>€{{ o.was }}</s> · <strong style="color:#1D1D1F;font-weight:600">risparmi €{{ o.save }}</strong></span>
+              <sc-if value="{{ o.hasWas }}"><span style="font-size:15px;color:#6E6E73">anziché <s>€{{ o.was }}</s> · <strong style="color:#1D1D1F;font-weight:600">risparmi €{{ o.save }}</strong></span></sc-if>
+              <sc-if value="{{ o.noWas }}"><span style="font-size:15px;color:#1D1D1F;font-weight:600">{{ o.sub }}</span></sc-if>
             </div>
             <ul style="list-style:none;margin:0;padding:14px 0 0;border-top:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px;font-size:15px">
-              <sc-for list="{{ o.items }}" as="it"><li style="display:flex;justify-content:space-between;gap:12px"><span>Batteria {{ it.l }} lanci</span><span style="color:#6E6E73">€{{ it.p }}</span></li></sc-for>
+              <sc-for list="{{ o.items }}" as="it"><li style="display:flex;justify-content:space-between;gap:12px"><span>{{ it.label }}</span><span style="color:#6E6E73">{{ it.price }}</span></li></sc-for>
             </ul>
             <span style="margin-top:auto;font-size:14px;font-weight:500;color:#3A3A3C">{{ o.meta }}</span>
             <a href="{{ o.wa }}" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;font-size:15px;font-weight:500" style-hover="text-decoration:underline">Chiedi maggiori informazioni ›</a>
@@ -639,7 +640,7 @@ const OFFERS = [
   { title:'Kit 2 batterie', price:30, was:40, items:[[16,15],[25,25]], meta:'41 lanci · circa 80 secondi' },
   { title:'Kit 3 batterie', price:50, was:75, items:[[16,15],[25,25],[36,35]], meta:'77 lanci · circa 130 secondi' },
   { title:'Kit 4 batterie', price:70, was:115, items:[[16,15],[25,25],[36,35],['49/50',40]], meta:'Oltre 125 lanci · circa 130 secondi' },
-  { title:'Kit 5 batterie', price:90, was:165, items:[[16,15],[25,25],[36,35],[50,40],[100,50]], meta:'227 lanci · circa 220 secondi', best:true },
+  { title:'Kit 5 batterie', price:120, sub:'5 batterie e un pacco di razzi JR1', items:[[16],[25],[36],[49],['100 lanci bassa'],['Pacco di razzi JR1']], meta:'226 lanci più i razzi JR1', best:true },
 ];
 const MIX_KITS = [
   { name:'Kit festa', price:5, photo:'assets/prodotti/kit-busta-5.jpg', items:['Candela magica (20 pezzi)','Pistola popper (2 pezzi)','Cono popper (3 pezzi)','Bon Bon Flash (10 pezzi)','Magnum'] },
@@ -872,7 +873,7 @@ class Component extends DCLogic {
       aboutWords: words.map((t,i) => ({ t, color: i < s.words ? '#1D1D1F' : '#D2D2D7' })),
       pillars: [ { t:'Ogni tipo', d:'Batterie, fontane, razzi, bengala, coni da 6 metri e molto altro.' }, { t:'Due sedi', d:'Campoleone (Lanuvio) e Aprilia: scegli quella più comoda.' }, { t:'Prezzi top', d:'I prezzi più competitivi del Lazio, senza rinunciare alla qualità.' } ],
       products: PRODUCTS.map((p,i) => ({ ...p, hasPhoto: !!p.photo, noPhoto: !p.photo, tileBg: ['#FFD62E','#C8090F','#1F2FA8'][i%3], tileInk: ['#C8090F','#FFFFFF','#FFD62E'][i%3], wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei informazioni su: '+p.name) })),
-      offers: OFFERS.map((o,i) => ({ ...o, save: o.was - o.price, best: !!o.best, delay: String(i*80), bg: o.best ? '#FFD62E' : '#F5F5F7', items: o.items.map(([l,p]) => ({ l, p })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sull\'offerta batterie da €'+o.price) })),
+      offers: OFFERS.map((o,i) => ({ ...o, save: o.was - o.price, hasWas: !!o.was, noWas: !o.was, best: !!o.best, delay: String(i*80), bg: o.best ? '#FFD62E' : '#F5F5F7', items: o.items.map(([l,p]) => ({ label: typeof l==='number' ? 'Batteria '+l+' lanci' : (/^[\d/]+$/.test(l) ? 'Batteria '+l+' lanci' : (/^\d/.test(l) ? 'Batteria '+l : l)), price: p ? '€'+p : '' })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sull\'offerta batterie da €'+o.price) })),
       mixKits: MIX_KITS.map((k,i) => ({ ...k, delay: String(i*80), items: k.items.map(t => ({ t })), wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sul '+k.name+' da €'+k.price) })),
       razzi: RAZZI.map((r,i) => ({ ...r, delay: String((i%4)*60), hasPieces: !!r.pieces, wa: WA+'?text='+encodeURIComponent('Ciao! Vorrei maggiori informazioni sui razzi '+r.name+' da €'+r.price) })),
       scoppio: SCOPPIO,
